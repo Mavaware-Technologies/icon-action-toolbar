@@ -12,6 +12,8 @@
                     v-tooltip="name"
                     v-if="iconActionToolbar"
                     type="button"
+                    :aria-label="name"
+                    :data-action-id="uriKey"
                     @click.stop.prevent="authorizedToRun !== false && $emit('click', uriKey)"
                     :class="{
                         'dark:hover:[&:not(:disabled)]:text-primary-500 px-2': parentType === 'ActionSelector',
