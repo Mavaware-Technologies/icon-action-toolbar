@@ -56,6 +56,7 @@
 import {useActions} from '@/composables/useActions'
 import IconActionToolbar from './IconActionToolbar.vue'
 import {isVisibleMenuAction} from '../visibleMenuAction'
+import {hasImplicitDropdownActions as resourceHasImplicitDropdownActions} from '../implicitDropdownActions'
 import {computed, getCurrentInstance, useAttrs, useSlots} from 'vue'
 import NovaActionDropdown from '@/components/Dropdowns/ActionDropdown.vue'
 defineOptions({inheritAttrs: false})
@@ -145,11 +146,7 @@ const menuActions = computed(() => {
 })
 
 const hasImplicitDropdownActions = computed(() => {
-  return Boolean(
-    (props.resource?.authorizedToView === true && props.resource?.previewHasFields === true) ||
-    props.resource?.authorizedToReplicate === true ||
-    props.resource?.authorizedToImpersonate === true
-  )
+  return resourceHasImplicitDropdownActions(props.resource, menuContext.value)
 })
 
 const showOriginalDropdown = computed(() => {
@@ -157,8 +154,9 @@ const showOriginalDropdown = computed(() => {
     return true
   }
 
-  // Keep the original dropdown when Nova provides built-in row actions
-  // (for example impersonation), even if no custom menu action exists.
+  // Keep the original dropdown when Nova provides built-in entries
+  // (impersonation, or Delete/Restore/Force delete on detail), even if
+  // no custom menu action exists.
   if (hasImplicitDropdownActions.value) {
     return true
   }
